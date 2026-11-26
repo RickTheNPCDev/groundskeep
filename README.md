@@ -1,5 +1,7 @@
 # groundskeep
 
+![Janus, the two-faced god of gates, beside a pixel-art gate](.github/banner.webp)
+
 Repo gates for codebases that agents write.
 
 Agents do not break the build. They break the things no build checks: a doc names a file that
