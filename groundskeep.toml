@@ -1,0 +1,24 @@
+# groundskeep checks itself.
+exclude = ["Cargo.lock"]
+
+[paths]
+files = ["**/*.md", "**/*.rs", "**/*.yml", "**/*.toml"]
+# These name example paths on purpose: the gate's own tests.
+skip = ["src/gates/paths.rs", "tests/**"]
+links = true
+
+[size]
+max_lines = 400
+files = ["**/*.rs"]
+stop_at = ["#[cfg(test)]"]
+
+[[chars]]
+id = "em-dash"
+find = ["\u2014"]
+files = ["**/*.md", "src/**/*.rs"]
+skip = ["src/gates/chars.rs"]
+message = "no em dash in the docs or the messages"
+fix = "use a colon, a comma or a full stop"
+
+[ratchet]
+base = "origin/main"

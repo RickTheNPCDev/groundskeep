@@ -1,0 +1,38 @@
+name: groundskeep
+description: Repo gates for codebases that agents write (paths named in docs exist, files stay small, allowlists only shrink).
+branding:
+  icon: check-square
+  color: green
+inputs:
+  base:
+    description: The ref the ratchet gate compares with, for example origin/main. Check out with fetch-depth 0.
+    required: false
+    default: ""
+  args:
+    description: More arguments for `groundskeep check`, for example `--only paths,size`.
+    required: false
+    default: ""
+  version:
+    description: The groundskeep version to install from crates.io.
+    required: false
+    default: "0.1.0"
+runs:
+  using: composite
+  steps:
+    - name: Install groundskeep
+      shell: bash
+      env:
+        GK_VERSION: ${{ inputs.version }}
+      run: cargo install --locked groundskeep --version "$GK_VERSION"
+    - name: Run the gates
+      shell: bash
+      env:
+        GK_BASE: ${{ inputs.base }}
+        GK_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        base=()
+        if [ -n "$GK_BASE" ]; then base=(--base "$GK_BASE"); fi
+        # Word splitting of GK_ARGS is wanted: it holds flags.
+        # shellcheck disable=SC2086
+        groundskeep check "${base[@]}" $GK_ARGS
