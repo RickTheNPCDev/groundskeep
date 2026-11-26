@@ -46,7 +46,7 @@ that meets one can read the rule instead of guessing it.
 ## Start
 
 ```bash
-cargo install --locked groundskeep    # or: cargo install --locked --git https://github.com/<owner>/groundskeep
+cargo install --locked groundskeep    # or: cargo install --locked --git https://github.com/RickTheNPCDev/groundskeep
 cd your-repo
 groundskeep init        # writes groundskeep.toml for the languages the repo has
 groundskeep check       # see what fails today
@@ -63,14 +63,14 @@ gate asks you to lower the number; if you fix all of it, the gate asks you to de
 The `ratchet` gate needs a base to compare with, so fetch the history:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
   with:
     fetch-depth: 0
 - run: cargo install --locked groundskeep
 - run: groundskeep check --base origin/${{ github.base_ref || 'main' }}
 ```
 
-Or the action in this repo: `uses: <owner>/groundskeep@v0.1.0` with `base: origin/main`.
+Or the action in this repo: `uses: RickTheNPCDev/groundskeep@v0.1.0` with `base: origin/main`.
 
 Locally, `groundskeep check` runs every gate except `ratchet` (no base). In a pre-commit hook,
 `groundskeep check --only paths,size,chars` is fast: it reads text files once and asks git twice.

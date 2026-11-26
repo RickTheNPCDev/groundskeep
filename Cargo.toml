@@ -6,6 +6,7 @@ rust-version = "1.85"
 description = "Repo gates for codebases that agents write: paths named in docs exist, files stay small, exception lists only shrink."
 license = "MIT OR Apache-2.0"
 readme = "README.md"
+repository = "https://github.com/RickTheNPCDev/groundskeep"
 keywords = ["lint", "ci", "agents", "ratchet", "monorepo"]
 categories = ["command-line-utilities", "development-tools"]
 exclude = ["/.github"]
